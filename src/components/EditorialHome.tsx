@@ -1,11 +1,16 @@
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import type { Category } from "../lib/types";
+import GarmentArt from "./GarmentArt";
 import Wardrobe from "./Wardrobe";
 
-const images = {
-  cover: "/images/editorial.jpg",
-  collection: "/images/details.jpg",
-};
+const previewPieces: { name: string; category: Category; color: string }[] = [
+  { name: "Camisa de lino", category: "Camisas", color: "#eee9df" },
+  { name: "Blazer de lana", category: "Abrigos", color: "#a19483" },
+  { name: "Polera esencial", category: "Poleras", color: "#353b40" },
+  { name: "Pantalón de vestir", category: "Pantalones", color: "#686b5d" },
+  { name: "Vestido satinado", category: "Vestidos", color: "#876e62" },
+  { name: "Mocasines de cuero", category: "Zapatos", color: "#74533b" },
+];
 
 type Props = {
   onWardrobe: () => void;
@@ -22,223 +27,237 @@ export default function EditorialHome({
   onStylist,
   onJoin,
 }: Props) {
+  const openStylist = () =>
+    onStylist("Tengo una cena esta noche y quiero algo elegante.");
   return (
-    <div className="editorial-home">
-      <section className="editorial-hero" aria-labelledby="cover-title">
-        <div className="cover-copy">
-          <div className="edition-label">
-            <span>EL ARMARIO PERSONAL</span>
-            <span>VOL. 01</span>
-          </div>
-          <h1 id="cover-title">
+    <div className="product-home">
+      <div className="product-ribbon">
+        Conoce tu armario digital. Explora la demo con una colección de ejemplo.
+        <button onClick={onWardrobe}>
+          Probar ahora <ChevronRight size={13} />
+        </button>
+      </div>
+      <section className="product-hero" aria-labelledby="product-title">
+        <div className="product-heading">
+          <p className="product-kicker">AI Outfit</p>
+          <h1 id="product-title">
             Tu estilo.
             <br />
-            Otra
-            <br />
-            <em>mirada.</em>
+            <span>Más posibilidades.</span>
           </h1>
-          <div className="cover-description">
-            <span className="editorial-asterisk" aria-hidden="true">
-              ✳
-            </span>
-            <p>
-              La ropa ya es tuya.
-              <br />
-              Las posibilidades, también.
-            </p>
-          </div>
-          <button className="editorial-cta" onClick={onWardrobe}>
-            Redescubre tu armario <ArrowUpRight size={20} strokeWidth={1.3} />
-          </button>
-          <button
-            className="cover-scroll"
-            onClick={() =>
-              document
-                .getElementById("concept")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-          >
-            UNA NUEVA FORMA DE VESTIR <ArrowDown size={15} strokeWidth={1.3} />
-          </button>
-        </div>
-        <figure className="cover-image">
-          <img
-            src={images.cover}
-            alt="Abrigo azul, pañuelo y bolso rosa: una combinación con carácter en las calles de Milán"
-            fetchPriority="high"
-            width="1600"
-            height="2400"
-          />
-          <figcaption>
-            <span>EL ESTILO SE LLEVA PUESTO.</span>
-            <span>FIG. 01</span>
-          </figcaption>
-          <span className="image-side-note" aria-hidden="true">
-            UNA COLECCIÓN. MUCHAS VERSIONES DE TI.
-          </span>
-        </figure>
-      </section>
-
-      <section
-        className="editorial-intro"
-        id="concept"
-        aria-labelledby="intro-title"
-      >
-        <div className="section-folio">
-          <span>01 / EL CONCEPTO</span>
-          <span>MENOS, PERO MEJOR.</span>
-        </div>
-        <div className="intro-layout">
-          <p className="intro-aside">
-            Una buena prenda
+          <p className="product-subtitle">
+            Toda tu ropa. Nuevas combinaciones.
             <br />
-            no tiene una sola vida.
+            Un espacio hecho para ti.
           </p>
-          <div className="intro-statement">
-            <h2 id="intro-title">
-              A veces, estrenar
-              <br />
-              es <em>volver a mirar.</em>
-            </h2>
-            <p>
-              La camisa del fondo. Ese abrigo que adoras. Aquí reúnes lo que
-              tienes, encuentras nuevas combinaciones y guardas las que quieres
-              repetir.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="collection-story" aria-labelledby="collection-title">
-        <figure className="collection-image">
-          <img
-            src={images.collection}
-            alt="Una colección de prendas de lino y algodón en perchas de madera"
-            loading="lazy"
-            width="1500"
-            height="1000"
-          />
-          <figcaption>
-            <span>LAS PIEZAS QUE TE ACOMPAÑAN.</span>
-            <span>FIG. 02</span>
-          </figcaption>
-        </figure>
-        <div className="collection-copy">
-          <span className="editorial-label">TU ROPA, BIEN ACOMPAÑADA</span>
-          <h2 id="collection-title">
-            Un poco
-            <br />
-            de orden.
-            <br />
-            <em>Mucho de ti.</em>
-          </h2>
-          <div className="editorial-steps">
-            <button onClick={onUpload}>
-              <span className="step-index">01</span>
-              <span>
-                <strong>Hazle un lugar.</strong>
-                <small>Una foto, un nombre. Tu prenda ya está dentro.</small>
-              </span>
-              <ArrowUpRight size={18} strokeWidth={1.2} />
+          <div className="product-actions">
+            <button className="product-button" onClick={onWardrobe}>
+              Explorar mi armario
             </button>
-            <button onClick={onWardrobe}>
-              <span className="step-index">02</span>
-              <span>
-                <strong>Encuentra lo tuyo.</strong>
-                <small>Camisas, abrigos, favoritos. Todo a mano.</small>
-              </span>
-              <ArrowUpRight size={18} strokeWidth={1.2} />
-            </button>
-            <button onClick={() => onStylist()}>
-              <span className="step-index">03</span>
-              <span>
-                <strong>Combínalo de nuevo.</strong>
-                <small>Cuéntanos el plan. Empecemos por tu armario.</small>
-              </span>
-              <ArrowUpRight size={18} strokeWidth={1.2} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="wardrobe-editorial" aria-labelledby="wardrobe-title">
-        <div className="section-folio">
-          <span>02 / PUERTAS ADENTRO</span>
-          <span>UN ARMARIO QUE PUEDES RECORRER.</span>
-        </div>
-        <div className="wardrobe-editorial-layout">
-          <div className="wardrobe-editorial-copy">
-            <h2 id="wardrobe-title">
-              Adelante.
-              <br />
-              <em>Es tuyo.</em>
-            </h2>
-            <p>
-              Abre las puertas y elige una sección. Las prendas de la demo te
-              esperan al otro lado.
-            </p>
-            <button className="editorial-text-link" onClick={onWardrobe}>
-              Ver toda la colección <ArrowRight size={18} strokeWidth={1.2} />
-            </button>
-            <span className="wardrobe-footnote">
-              ROPERO ILUSTRADO / COLECCIÓN DE DEMOSTRACIÓN
-            </span>
-          </div>
-          <Wardrobe onCategory={onCategory} />
-        </div>
-      </section>
-
-      <section className="styling-editorial" aria-labelledby="styling-title">
-        <div className="styling-top">
-          <span>03 / EL ESTILISTA</span>
-          <span>BUENAS COMBINACIONES. MEJORES PLANES.</span>
-        </div>
-        <div className="styling-layout">
-          <h2 id="styling-title">
-            ¿Y si te
-            <br />
-            lo pones <em>así?</em>
-          </h2>
-          <div className="styling-details">
-            <p>
-              Una cena improvisada.
-              <br />
-              El lunes en la oficina.
-              <br />
-              Un sábado sin reloj.
-            </p>
-            <p className="styling-description">
-              Dale una ocasión a tu ropa. Tu estilista te ayuda a encontrar el
-              conjunto.
-            </p>
             <button
-              className="editorial-cta pale"
+              className="product-link"
               onClick={() =>
-                onStylist("Tengo una cena esta noche y quiero algo elegante.")
+                document
+                  .getElementById("concept")
+                  ?.scrollIntoView({ behavior: "smooth" })
               }
             >
-              Conoce a tu estilista <ArrowUpRight size={20} strokeWidth={1.3} />
+              Cómo funciona <ChevronRight size={19} />
             </button>
-            <span className="styling-demo-note">
-              DEMO DISPONIBLE PARA EXPLORAR
-            </span>
           </div>
         </div>
-        <span className="styling-watermark" aria-hidden="true">
-          a.
-        </span>
+        <div
+          className="collection-preview"
+          aria-label="Vista de demostración de una colección de prendas"
+        >
+          <div className="preview-window-bar">
+            <span className="preview-window-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>ai outfit</span>
+            <span>Colección de ejemplo</span>
+          </div>
+          <div className="preview-window-body">
+            <aside
+              className="preview-sidebar"
+              aria-label="Explorar la colección de demostración"
+            >
+              <span className="preview-brand">ai outfit.</span>
+              <button className="preview-selected" onClick={onWardrobe}>
+                Mi armario
+              </button>
+              <button onClick={() => onStylist()}>Mi estilista</button>
+              <button onClick={onWardrobe}>Mi colección</button>
+              <span className="preview-sidebar-note">
+                Un lugar para
+                <br />
+                todo lo que eres.
+              </span>
+            </aside>
+            <div className="preview-collection">
+              <div className="preview-heading">
+                <div>
+                  <p>Tu colección</p>
+                  <h2>Lo que va contigo.</h2>
+                </div>
+                <button
+                  onClick={onUpload}
+                  aria-label="Añadir una prenda desde la vista de demostración"
+                >
+                  <Plus size={18} />
+                </button>
+              </div>
+              <div className="preview-garments">
+                {previewPieces.map((piece) => (
+                  <button
+                    key={piece.name}
+                    onClick={() => onCategory(piece.category)}
+                  >
+                    <span className="preview-piece-art">
+                      <GarmentArt
+                        category={piece.category}
+                        color={piece.color}
+                      />
+                    </span>
+                    <span className="preview-piece-name">{piece.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <p className="product-visual-caption">
+          Vista de demostración. Tu colección empieza con tus prendas.
+        </p>
       </section>
 
-      <section className="editorial-closing">
-        <span className="editorial-label">
-          LA PRÓXIMA EDICIÓN EMPIEZA CONTIGO.
-        </span>
-        <h2>
-          Vuelve a lo <em>tuyo.</em>
+      <section className="product-stylist" aria-labelledby="stylist-title">
+        <div className="product-heading">
+          <p className="product-kicker">Tu estilista personal</p>
+          <h2 id="stylist-title">
+            Un plan.
+            <br />
+            <span>Tu próximo gran look.</span>
+          </h2>
+          <p className="product-subtitle">
+            Cuéntanos la ocasión.
+            <br />
+            Empecemos por lo que ya tienes.
+          </p>
+          <div className="product-actions">
+            <button className="product-button" onClick={openStylist}>
+              Probar el estilista
+            </button>
+            <button className="product-link" onClick={openStylist}>
+              Descubrir más <ChevronRight size={19} />
+            </button>
+          </div>
+        </div>
+        <div className="stylist-product-preview">
+          <button className="stylist-preview-prompt" onClick={openStylist}>
+            Una cena esta noche. Algo elegante.
+            <ChevronRight size={18} />
+          </button>
+          <div className="stylist-preview-outfit">
+            {[previewPieces[0], previewPieces[3], previewPieces[5]].map(
+              (piece) => (
+                <button
+                  key={piece.name}
+                  onClick={openStylist}
+                  aria-label={`Explorar un conjunto con ${piece.name.toLowerCase()}`}
+                >
+                  <GarmentArt category={piece.category} color={piece.color} />
+                  <span>{piece.name}</span>
+                </button>
+              ),
+            )}
+          </div>
+          <p>Ejemplo de combinación · Demo disponible sin registro</p>
+        </div>
+      </section>
+
+      <div className="product-feature-grid">
+        <section
+          className="product-feature wardrobe-feature"
+          aria-labelledby="wardrobe-title"
+        >
+          <div className="product-feature-heading">
+            <p className="product-kicker">Mi armario</p>
+            <h2 id="wardrobe-title">
+              Todo lo tuyo.
+              <br />
+              Siempre a mano.
+            </h2>
+            <p>Abre. Explora. Encuentra esa prenda.</p>
+            <button className="product-link" onClick={onWardrobe}>
+              Ver mi colección <ChevronRight size={18} />
+            </button>
+          </div>
+          <Wardrobe onCategory={onCategory} />
+          <p className="product-feature-caption">
+            Ropero ilustrado. Toca una sección para explorar la demo.
+          </p>
+        </section>
+        <section
+          className="product-feature photo-feature"
+          aria-labelledby="upload-title"
+        >
+          <div className="product-feature-heading">
+            <p className="product-kicker">Tus prendas</p>
+            <h2 id="upload-title">
+              Una foto.
+              <br />
+              Ya está dentro.
+            </h2>
+            <p>Hazle un lugar a tu ropa favorita.</p>
+            <button className="product-link" onClick={onUpload}>
+              Añadir una prenda <ChevronRight size={18} />
+            </button>
+          </div>
+          <img
+            src="/images/details.jpg"
+            alt="Prendas de lino y algodón organizadas en perchas de madera"
+            loading="lazy"
+            width="1600"
+            height="1067"
+          />
+        </section>
+      </div>
+
+      <section className="product-how" id="concept" aria-labelledby="how-title">
+        <p className="product-kicker">Así de sencillo.</p>
+        <h2 id="how-title">
+          De tu armario.
+          <br />
+          <span>A tu próximo plan.</span>
         </h2>
-        <button className="editorial-text-link" onClick={onJoin}>
-          Crear mi espacio <ArrowUpRight size={22} strokeWidth={1.3} />
+        <div className="product-steps">
+          <div>
+            <span>01</span>
+            <h3>Añade tus prendas.</h3>
+            <p>Sube una foto y elige una categoría. Tu colección toma forma.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3>Cuéntanos el plan.</h3>
+            <p>Una cena, un día de trabajo o un fin de semana. Tú decides.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3>Encuentra tu look.</h3>
+            <p>Explora las combinaciones y guarda las que quieras repetir.</p>
+          </div>
+        </div>
+        <button className="product-button" onClick={onJoin}>
+          Crear mi espacio
         </button>
+        <p className="product-how-note">
+          La demo guarda tus prendas en este navegador.
+          <br />
+          El estilista IA requiere una cuenta y el servicio configurado.
+        </p>
       </section>
     </div>
   );

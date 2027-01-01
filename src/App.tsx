@@ -860,10 +860,10 @@ export default function App() {
           </div>
         )}
       </main>
-      <footer className="editorial-footer">
+      <footer className="product-footer">
         <div className="footer-topline">
-          <span>UN ARMARIO. TU FORMA DE VERLO.</span>
-          <span>HECHO PARA LO QUE YA TIENES.</span>
+          <span>Tu ropa. Más posibilidades.</span>
+          <span>AI Outfit</span>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="icon-button"
@@ -880,7 +880,7 @@ export default function App() {
           ai outfit.
         </button>
         <div className="footer-bottomline">
-          <span>EL ARMARIO PERSONAL / AI OUTFIT</span>
+          <span>AI Outfit · El armario personal</span>
           <span>
             Fotografía editorial de{" "}
             <a href="https://unsplash.com" target="_blank" rel="noreferrer">
