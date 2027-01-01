@@ -48,13 +48,11 @@ test("uploads a real image, persists it, marks laundry and deletes after confirm
     ctx.fillRect(0, 0, 100, 100);
     return c.toDataURL("image/png").split(",")[1];
   });
-  await page
-    .getByLabel("Fotografía de la prenda")
-    .setInputFiles({
-      name: "camisa.png",
-      mimeType: "image/png",
-      buffer: Buffer.from(photo, "base64"),
-    });
+  await page.getByLabel("Fotografía de la prenda").setInputFiles({
+    name: "camisa.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(photo, "base64"),
+  });
   await expect(page.getByAltText("Vista previa de tu prenda")).toBeVisible();
   await page.getByLabel("Nombre de la prenda").fill("Camisa de prueba");
   await page.getByRole("button", { name: "Añadir a mi armario" }).click();
@@ -101,9 +99,7 @@ test("creates demo looks only from available garments and persists favorites", a
     .click();
   await page.getByRole("button", { name: "Marcar en lavado" }).click();
   await page.getByRole("button", { name: "Cerrar ventana" }).click();
-  await page
-    .getByRole("button", { name: "Tu estilista AI", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Tu estilista", exact: true }).click();
   await page
     .getByRole("button", { name: "Una cita elegante esta noche" })
     .click();

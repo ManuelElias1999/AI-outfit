@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -36,6 +35,7 @@ import Wardrobe from "./components/Wardrobe";
 import Upload from "./components/Upload";
 import Modal from "./components/Modal";
 import Auth from "./components/Auth";
+import EditorialHome from "./components/EditorialHome";
 
 type Page = "home" | "wardrobe" | "stylist" | "saved";
 function pageFromHash(): Page {
@@ -225,16 +225,14 @@ export default function App() {
       if (user) {
         const result = existing
           ? await supabase!.from("looks").delete().eq("id", look.id)
-          : await supabase!
-              .from("looks")
-              .insert({
-                id: look.id,
-                user_id: user.id,
-                title: look.title,
-                explanation: look.explanation,
-                garment_ids: look.garmentIds,
-                occasion: look.occasion,
-              });
+          : await supabase!.from("looks").insert({
+              id: look.id,
+              user_id: user.id,
+              title: look.title,
+              explanation: look.explanation,
+              garment_ids: look.garmentIds,
+              occasion: look.occasion,
+            });
         if (result.error) throw result.error;
       } else await localWrite({ garments, looks: next });
       setLooks(next);
@@ -278,12 +276,10 @@ export default function App() {
           body: JSON.stringify({ occasion: prompt, audience }),
           signal: AbortSignal.timeout(45000),
         });
-        const result = await response
-          .json()
-          .catch(() => ({
-            error:
-              "El estilista no está disponible. Prueba desde el despliegue en Vercel.",
-          }));
+        const result = await response.json().catch(() => ({
+          error:
+            "El estilista no está disponible. Prueba desde el despliegue en Vercel.",
+        }));
         if (!response.ok)
           throw new Error(
             result.error || "No pudimos crear tus combinaciones.",
@@ -366,34 +362,18 @@ export default function App() {
   );
   return (
     <>
-      <div className="announcement">
-        MENOS «QUÉ ME PONGO». MÁS TÚ.{" "}
-        <span>
-          Conoce tu nuevo armario <ArrowUpRight size={11} />
-        </span>
-      </div>
       <header className="site-header">
         <button
           className="wordmark"
           onClick={() => navigate("home")}
           aria-label="AI Outfit, inicio"
         >
-          <svg
-            width="26"
-            height="24"
-            viewBox="0 0 32 28"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M13 7a4 4 0 1 1 5 4v4l12 8H2l12-8"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
           ai outfit<span className="logo-dot">.</span>
+          <span className="brand-descriptor">
+            EL ARMARIO
+            <br />
+            PERSONAL
+          </span>
         </button>
         <nav aria-label="Navegación principal">
           <button
@@ -412,7 +392,7 @@ export default function App() {
             className={page === "stylist" ? "active" : ""}
             onClick={() => navigate("stylist")}
           >
-            Tu estilista <span className="ai-mini">AI</span>
+            Tu estilista
           </button>
           <button
             className={page === "saved" ? "active" : ""}
@@ -456,190 +436,16 @@ export default function App() {
       </header>
       <main>
         {page === "home" && (
-          <>
-            <section className="hero">
-              <div className="hero-copy">
-                <div className="eyebrow">
-                  <span className="tiny-line" /> TU ARMARIO. OTRA PERSPECTIVA.
-                </div>
-                <h1>
-                  Tu estilo.
-                  <br />
-                  En su mejor
-                  <br />
-                  <em>versión.</em>
-                </h1>
-                <p>
-                  Todo lo que eres. Todo lo que tienes.
-                  <br />
-                  Una nueva forma de vestirlo.
-                </p>
-                <button
-                  className="button dark hero-cta"
-                  onClick={() => navigate("wardrobe")}
-                >
-                  Redescubre tu armario <ArrowUpRight size={18} />
-                </button>
-                <button
-                  className="hero-secondary"
-                  onClick={() =>
-                    document
-                      .getElementById("concept")
-                      ?.scrollIntoView({ behavior: "smooth" })
-                  }
-                >
-                  Una mirada al interior <ArrowDown size={14} />
-                </button>
-                <div className="hero-bottom">
-                  <div className="mini-swatches">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                  <span>
-                    Tu ropa de siempre.
-                    <br />
-                    <strong>Posibilidades que aún no ves.</strong>
-                  </span>
-                </div>
-              </div>
-              <div className="hero-visual">
-                <Wardrobe onCategory={selectCategory} />
-                <div className="floating-note">
-                  <span className="note-icon">
-                    <Sparkles size={18} strokeWidth={1.4} />
-                  </span>
-                  <div>
-                    <span className="small-label">TU ESTILISTA PERSONAL</span>
-                    <p>El look indicado ya está en tu armario.</p>
-                  </div>
-                  <ArrowUpRight size={17} />
-                </div>
-              </div>
-              <div className="hero-index">01 / UNA NUEVA FORMA DE VESTIR</div>
-            </section>
-            <section className="brand-strip">
-              <span>MENOS RUIDO.</span>
-              <span>MÁS INTENCIÓN.</span>
-              <span>SIEMPRE TÚ.</span>
-              <span className="strip-right">
-                DISEÑADO ALREDEDOR DE TU ESTILO <span>↗</span>
-              </span>
-            </section>
-            <section id="concept" className="concept-section">
-              <div className="section-intro">
-                <span className="eyebrow">UN ARMARIO, INFINITAS VERSIONES</span>
-                <h2>
-                  No necesitas más ropa.
-                  <br />
-                  Necesitas <em>verla diferente.</em>
-                </h2>
-                <p>
-                  Ese blazer que olvidaste. La camisa que nunca combinas.
-                  <br />
-                  Tu próximo look empieza con lo que ya es tuyo.
-                </p>
-              </div>
-              <div className="feature-grid">
-                <article className="feature-card">
-                  <div className="feature-art upload-art">
-                    <div className="art-photo">
-                      <GarmentArt category="Camisas" color="#e3ded2" />
-                      <span>
-                        <Check size={13} /> En tu armario
-                      </span>
-                    </div>
-                    <div className="art-plus">
-                      <Plus size={24} />
-                    </div>
-                  </div>
-                  <span className="small-label">01 — HAZLO TUYO</span>
-                  <h3>Una foto. Su lugar.</h3>
-                  <p>
-                    Sube tus prendas y crea una colección que se parezca a ti.
-                    Cada pieza, siempre a mano.
-                  </p>
-                </article>
-                <article className="feature-card">
-                  <div className="feature-art collection-art">
-                    <GarmentArt category="Abrigos" color="#9b8a71" />
-                    <GarmentArt category="Camisas" color="#c7d0d3" />
-                    <GarmentArt category="Pantalones" color="#454840" />
-                    <span className="art-category">
-                      Tu colección, en perspectiva ↗
-                    </span>
-                  </div>
-                  <span className="small-label">02 — ENTRA EN TU MUNDO</span>
-                  <h3>Abre. Explora. Redescubre.</h3>
-                  <p>
-                    Un ropero que puedes recorrer. Camisas, zapatos, tus
-                    favoritos: todo tiene su espacio.
-                  </p>
-                </article>
-                <article className="feature-card">
-                  <div className="feature-art stylist-art">
-                    <Sparkles size={27} strokeWidth={1} />
-                    <div className="art-bubble">
-                      Una cita esta noche.
-                      <br />
-                      Algo elegante, pero muy yo.
-                    </div>
-                    <span className="art-response">
-                      <span /> Tenemos algunas ideas para ti.
-                    </span>
-                  </div>
-                  <span className="small-label">03 — DÉJATE INSPIRAR</span>
-                  <h3>Un plan. Tu mejor versión.</h3>
-                  <p>
-                    Cuéntale a tu estilista qué tienes en mente y descubre
-                    combinaciones con tu propia ropa.
-                  </p>
-                </article>
-              </div>
-            </section>
-            <section className="stylist-banner">
-              <div className="banner-label">
-                <Sparkles size={20} />
-                <span>INTELIGENCIA CON BUEN GUSTO</span>
-              </div>
-              <h2>
-                «Tengo una cita.
-                <br />
-                <em>¿Qué me pongo?»</em>
-              </h2>
-              <div className="banner-right">
-                <p>
-                  Una conversación. <br />
-                  Nuevas posibilidades. <br />Y un look que se siente tuyo.
-                </p>
-                <button
-                  className="button light"
-                  onClick={() => {
-                    setPrompt(
-                      "Tengo una cita esta noche y quiero algo elegante.",
-                    );
-                    navigate("stylist");
-                  }}
-                >
-                  Conoce a tu estilista <ArrowUpRight size={17} />
-                </button>
-              </div>
-            </section>
-            <section className="closing">
-              <span className="eyebrow">
-                MENOS COMPRAR POR COMPRAR. MÁS DISFRUTAR LO TUYO.
-              </span>
-              <h2>
-                Un espacio para tu ropa.
-                <br />
-                <em>Y para ti.</em>
-              </h2>
-              <button className="button dark" onClick={() => setAuth(true)}>
-                Crear mi espacio <ArrowUpRight size={17} />
-              </button>
-            </section>
-          </>
+          <EditorialHome
+            onWardrobe={() => navigate("wardrobe")}
+            onCategory={selectCategory}
+            onUpload={() => setUpload(true)}
+            onStylist={(occasion) => {
+              if (occasion) setPrompt(occasion);
+              navigate("stylist");
+            }}
+            onJoin={() => setAuth(true)}
+          />
         )}
         {page !== "home" && (
           <div className="workspace">
@@ -921,7 +727,7 @@ export default function App() {
                         <span className="mode-label">
                           <span />
                           {user
-                      ? "Estilista IA · tu colección privada"
+                            ? "Estilista IA · tu colección privada"
                             : "Demo · combinaciones por reglas"}
                         </span>
                       </aside>
@@ -1054,19 +860,34 @@ export default function App() {
           </div>
         )}
       </main>
-      <footer>
-        <button className="wordmark" onClick={() => navigate("home")}>
+      <footer className="editorial-footer">
+        <div className="footer-topline">
+          <span>UN ARMARIO. TU FORMA DE VERLO.</span>
+          <span>HECHO PARA LO QUE YA TIENES.</span>
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="icon-button"
+            aria-label="Volver arriba"
+          >
+            <ArrowUpRight size={16} strokeWidth={1.2} />
+          </button>
+        </div>
+        <button
+          className="footer-wordmark"
+          onClick={() => navigate("home")}
+          aria-label="AI Outfit, volver al inicio"
+        >
           ai outfit.
         </button>
-        <span>Tu ropa. Tu estilo. Tu historia.</span>
-        <span className="footer-credit">DISEÑADO PARA REDESCUBRIR.</span>
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="icon-button"
-          aria-label="Volver arriba"
-        >
-          <ArrowUpRight size={19} />
-        </button>
+        <div className="footer-bottomline">
+          <span>EL ARMARIO PERSONAL / AI OUTFIT</span>
+          <span>
+            Fotografía editorial de{" "}
+            <a href="https://unsplash.com" target="_blank" rel="noreferrer">
+              Unsplash
+            </a>
+          </span>
+        </div>
       </footer>
       {auth && (
         <Auth
