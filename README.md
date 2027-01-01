@@ -73,11 +73,11 @@ Playwright cubre escritorio y móvil: abrir el ropero, filtros, subir imagen, pe
 - `api/stylist.ts`: endpoint autenticado para recomendaciones.
 - `supabase/setup.sql`: tablas, permisos RLS y bucket privado.
 
-Las fuentes DM Sans y Manrope se cargan desde Google Fonts; hay alternativas locales si la red no está disponible. No se incluyen rastreadores ni analítica.
+Las fuentes DM Sans y Cormorant Garamond se cargan desde Google Fonts; hay alternativas locales si la red no está disponible. No se incluyen rastreadores ni analítica.
 
 ## Dirección visual
 
-Portada editorial con Cormorant Garamond y DM Sans, papel marfil y acentos vino. Fotografías servidas desde `public/images/`; las fuentes tienen alternativas locales.
+Portada editorial con Cormorant Garamond y DM Sans, cristal esmerilado y tonos salvia y perla. `src/glass.css` aplica transparencias, bordes luminosos y superficies de vidrio a la portada y a los flujos del armario. Incluye fondos opacos para navegadores sin desenfoque y para la preferencia de transparencia reducida. Fotografías servidas desde `public/images/`; las fuentes tienen alternativas locales.
 
 Imágenes editoriales de Unsplash, ajenas a la colección privada del usuario:
 
